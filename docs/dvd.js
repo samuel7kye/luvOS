@@ -59,6 +59,7 @@ function initDvdPlayer() {
     const attempt = ++playAttempt
     try {
       await audio.play()
+      if (attempt === playAttempt) showNotice('')
     } catch (error) {
       if (attempt === playAttempt && error.name !== 'AbortError' && !audio.error) {
         showNotice('Toque em ▶ para iniciar a reprodução.')
@@ -85,12 +86,12 @@ function initDvdPlayer() {
     selectTrack((current + step + tracks.length) % tracks.length, shouldPlay)
   }
 
-  function setQueue(newTracks) {
+  function setQueue(newTracks, shouldPlay = false) {
     tracks = newTracks
     if (!tracks.length) return
     queue.replaceChildren(...tracks.map((track, index) => new Option(track.label, index)))
     queue.disabled = previous.disabled = next.disabled = tracks.length < 2
-    selectTrack(0, false)
+    selectTrack(0, shouldPlay)
   }
 
   expand.addEventListener('click', () => setExpanded(panel.hidden))
@@ -143,7 +144,7 @@ function initDvdPlayer() {
   setQueue(historia.musicas.map((track) => ({
     label: [track.titulo, track.artista].filter(Boolean).join(' · ') || track.arquivo,
     src: 'musicas/' + encodeURIComponent(track.arquivo),
-  })))
+  })), true)
 }
 
 initDvdPlayer()
