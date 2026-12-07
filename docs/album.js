@@ -129,7 +129,7 @@ historia.capitulos.forEach((chapter) => {
   chapterList.append(card)
 })
 
-const loosePhotos = [{ arquivo: 'Eu.png', nome: 'eu.png' }, ...historia.fotosSoltas.slice(0, 5)]
+const loosePhotos = historia.fotosSoltas.slice(0, 6)
 for (let index = loosePhotos.length - 1; index > 0; index--) {
   const swap = Math.floor(Math.random() * (index + 1))
   const photo = loosePhotos[index]
@@ -137,7 +137,7 @@ for (let index = loosePhotos.length - 1; index > 0; index--) {
   loosePhotos[swap] = photo
 }
 
-const looseAlbum = [...loosePhotos, ...historia.fotosSoltas.slice(5)]
+const looseAlbum = [...loosePhotos, ...historia.fotosSoltas.slice(6)]
 document.querySelectorAll('[data-loose-photo]').forEach((slot, index) => {
   const photo = loosePhotos[index]
   if (!photo) return
@@ -187,16 +187,14 @@ function makeDraggable(photo) {
       gesture.left = bounds.left + (bounds.width - width) / 2
       gesture.top = bounds.top + (bounds.height - height) / 2
       photo.style.setProperty('--photo-width', width + 'px')
-      for (const property of ['--tilt', '--tape-left', '--tape-angle']) {
-        photo.style.setProperty(property, styles.getPropertyValue(property))
-      }
+      photo.style.setProperty('--tilt', styles.getPropertyValue('--tilt'))
 
       if (parent.classList.contains('loose-photo')) {
         parent.style.minHeight = parent.offsetHeight + 'px'
         parent.classList.add('photo-slot-vacant')
       }
 
-      // Move the card outside its original section so its frame and tape can cross the page freely.
+      // Move the card outside its original section so it can cross the page freely.
       document.body.append(photo)
       photo.classList.add('placed-photo', 'is-dragging')
       photo.setPointerCapture(event.pointerId)
